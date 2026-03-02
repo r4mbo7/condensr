@@ -9,3 +9,4 @@ build/
 .pytest_cache/
 books/
 .gemini/
+condensr/_version.py
