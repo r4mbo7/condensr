@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "condensr"
+version = "0.1.0"
+description = "Summarize books chapter by chapter using AI"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.24",
+    "mistralai>=1.0,<2.0",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock",
+]
+
+[project.scripts]
+condensr = "condensr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["condensr*"]
