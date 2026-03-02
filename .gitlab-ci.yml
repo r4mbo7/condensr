@@ -34,8 +34,10 @@ publish-pypi:
   id_tokens:
     PYPI_ID_TOKEN:
       aud: pypi
+  variables:
+    TWINE_NON_INTERACTIVE: "true"
   script:
     - pip install twine
-    - TWINE_USERNAME=__token__ TWINE_PASSWORD=$PYPI_ID_TOKEN twine upload dist/*
+    - TWINE_USERNAME=__token__ TWINE_PASSWORD=$PYPI_ID_TOKEN twine upload --verbose dist/*
   rules:
     - if: $CI_COMMIT_TAG =~ /^[0-9]+\.[0-9]+\.[0-9]+$/

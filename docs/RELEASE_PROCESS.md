@@ -43,13 +43,19 @@ pip install commitizen
     git push origin main --tags
     ```
 
-## 3. Automated CI/CD Flow
+### 1. PyPI Configuration (One-time)
 
-Once the tag is pushed to GitLab:
+1.  Log in to [PyPI](https://pypi.org/manage/account/publishing/).
+2.  Add a new **GitLab** publisher:
+    - **GitLab Project Name**: `condensr`
+    - **GitLab Username/Organization**: `cdlr75`
+    - **Environment Name**: `release` (This **must** match the name in `.gitlab-ci.yml`)
 
-1.  **Build**: GitLab CI builds the source distribution (`sdist`) and wheel (`wheel`).
-2.  **Versioning**: `setuptools-scm` automatically reads the version from the Git tag and injects it into the build artifacts.
-3.  **Publish**: The `publish-pypi` job requests a short-lived OIDC token from PyPI and uploads the artifacts using `twine`.
+### 2. GitLab Configuration (One-time)
+
+1.  Go to **Operate > Environments** in your GitLab project.
+2.  Create an environment named `release`.
+3.  (Recommended) Go to **Settings > CI/CD > Protected Environments** and protect `release` so only Maintainers can deploy.
 
 ## Troubleshooting
 
