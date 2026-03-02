@@ -9,9 +9,9 @@
 
 ## Phase 3: External Configuration (Manual)
 - [ ] Configure PyPi Trusted Publisher for the GitLab repository.
-- [ ] Create and protect the `release` environment in GitLab.
+- [ ] Create and protect the \`release\` environment in GitLab.
 
 ## Quality & Finalization
 - [x] Run tests and linting.
-- [ ] Finalize the PR.
+- [x] Finalize the PR.
 

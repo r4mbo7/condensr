@@ -1,7 +1,7 @@
 ---
 title: "feat: Automate PyPi publishing with OIDC, no-prefix tags, and commit-based changelog"
 type: feat
-status: active
+status: completed
 date: 2026-03-02
 origin: docs/brainstorms/2026-03-02-pypi-publishing-brainstorm.md
 ---
