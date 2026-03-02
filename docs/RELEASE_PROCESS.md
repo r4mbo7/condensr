@@ -1,26 +1,17 @@
-# Release Process
+# Release Process (Local)
 
-This project uses [Commitizen](https://commitizen-tools.github.io/commitizen/) for automated versioning and [PyPI Trusted Publishing (OIDC)](https://docs.pypi.org/trusted-publishers/) for secure, secret-less releases via GitLab CI.
+This project uses [Commitizen](https://commitizen-tools.github.io/commitizen/) for automated versioning and [twine](https://twine.readthedocs.io/) for publishing to PyPI.
 
-## 1. Development & Merging
+## 1. Prerequisites
 
-1.  Work on a feature branch (e.g., `feat/my-feature`).
-2.  Use [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat: ...`, `fix: ...`).
-3.  Open a Merge Request on GitLab.
-4.  Once reviewed and passing CI, merge the MR into `main`.
-
-## 2. Triggering a Release
-
-A release is triggered from your local machine on the `main` branch.
-
-### Prerequisites
-
-Ensure you have `commitizen` installed:
+Ensure you have the necessary tools installed:
 ```bash
-pip install commitizen
+pip install commitizen build twine
 ```
 
-### Steps
+You will also need a **PyPI API Token**. Create one at [pypi.org/manage/account/token/](https://pypi.org/manage/account/token/).
+
+## 2. Release Steps
 
 1.  **Switch to main and pull latest changes:**
     ```bash
@@ -37,28 +28,41 @@ pip install commitizen
     cz bump
     ```
 
-3.  **Push the release to GitLab:**
+3.  **Build the package:**
     ```bash
-    # Pushing the tag is what triggers the PyPI publishing pipeline
+    # Clean previous builds
+    rm -rf dist/ build/ *.egg-info
+
+    # Build sdist and wheel
+    python -m build
+    ```
+
+4.  **Publish to PyPI:**
+    ```bash
+    # Use your PyPI API token for password (username should be __token__)
+    twine upload dist/*
+    ```
+
+5.  **Push changes and tags to GitLab:**
+    ```bash
     git push origin main --tags
     ```
 
-### 1. PyPI Configuration (One-time)
+## 3. Alternative: Using `.pypirc`
 
-1.  Log in to [PyPI](https://pypi.org/manage/account/publishing/).
-2.  Add a new **GitLab** publisher:
-    - **GitLab Project Name**: `condensr`
-    - **GitLab Username/Organization**: `cdlr75`
-    - **Environment Name**: `release` (This **must** match the name in `.gitlab-ci.yml`)
+To avoid entering your token every time, you can create a `~/.pypirc` file:
 
-### 2. GitLab Configuration (One-time)
+```ini
+[distutils]
+index-servers =
+    pypi
 
-1.  Go to **Operate > Environments** in your GitLab project.
-2.  Create an environment named `release`.
-3.  (Recommended) Go to **Settings > CI/CD > Protected Environments** and protect `release` so only Maintainers can deploy.
+[pypi]
+username = __token__
+password = pypi-your-api-token-here
+```
 
-## Troubleshooting
-
-- **Tag Format**: The project uses `X.Y.Z` (no `v` prefix). `commitizen` and `setuptools-scm` are configured to handle this.
-- **CI Failures**: If the `publish-pypi` job fails, check the GitLab CI logs. Ensure the `release` environment is correctly configured and protected in GitLab.
-- **PyPI Configuration**: Ensure the project is registered as a "Trusted Publisher" on PyPI for this GitLab repository.
+Then you can simply run:
+```bash
+twine upload dist/*
+```

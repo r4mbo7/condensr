@@ -109,17 +109,24 @@ AGPL-3.0-or-later
 
 ## Release Process
 
-This project uses [Commitizen](https://commitizen-tools.github.io/commitizen/) for automated versioning and changelog generation.
+This project uses [Commitizen](https://commitizen-tools.github.io/commitizen/) for automated versioning and [twine](https://twine.readthedocs.io/) for local PyPI publishing.
 
 ### How to release a new version
 
-1.  Ensure all your changes are committed using [Conventional Commits](https://www.conventionalcommits.org/).
+1.  Ensure all your changes are committed on the `main` branch.
 2.  Run the bump command to update `CHANGELOG.md` and create a new Git tag:
     ```bash
     cz bump
     ```
-3.  Push the new tag to GitLab:
+3.  Build and upload the package:
     ```bash
-    git push && git push --tags
+    rm -rf dist/ build/
+    python -m build
+    twine upload dist/*
     ```
-4.  GitLab CI will automatically build the package and publish it to PyPI using OIDC.
+4.  Push the changes and new tag to GitLab:
+    ```bash
+    git push origin main --tags
+    ```
+
+For detailed instructions, see [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
