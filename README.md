@@ -4,7 +4,7 @@ Summarize books chapter by chapter using AI.
 
 Condensr takes a PDF book as input and produces a structured Markdown summary. It detects chapters automatically and summarizes each one individually (max ~500 words per chapter) using Mistral AI.
 
-![Condensr Screenshot](docs/Screenshot.png)
+![Condensr Screenshot](https://gitlab.com/cdlr75/condensr/-/raw/main/docs/Screenshot.png)
 
 ## Installation
 

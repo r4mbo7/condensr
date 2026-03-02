@@ -15,6 +15,12 @@ dependencies = [
     "click>=8.0",
 ]
 
+[project.urls]
+Homepage = "https://gitlab.com/cdlr75/condensr"
+Repository = "https://gitlab.com/cdlr75/condensr"
+Issues = "https://gitlab.com/cdlr75/condensr/-/issues"
+Changelog = "https://gitlab.com/cdlr75/condensr/-/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
