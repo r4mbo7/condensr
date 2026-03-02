@@ -1,9 +1,15 @@
 """Condensr — Summarize books chapter by chapter using AI."""
 
 import time
+from importlib.metadata import PackageNotFoundError, version
 
 from condensr.parser import detect_chapters, extract_chapter_text, extract_full_text, get_book_title
 from condensr.summarizer import summarize_text
+
+try:
+    __version__ = version("condensr")
+except PackageNotFoundError:
+    __version__ = "unknown"
 
 _REQUEST_INTERVAL = 1.0  # seconds between API calls (Mistral free tier: ~1 req/s)
 

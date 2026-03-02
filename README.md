@@ -106,3 +106,20 @@ Condensr sends the text content of your PDF to Mistral AI's API servers for summ
 ## License
 
 AGPL-3.0-or-later
+
+## Release Process
+
+This project uses [Commitizen](https://commitizen-tools.github.io/commitizen/) for automated versioning and changelog generation.
+
+### How to release a new version
+
+1.  Ensure all your changes are committed using [Conventional Commits](https://www.conventionalcommits.org/).
+2.  Run the bump command to update `CHANGELOG.md` and create a new Git tag:
+    ```bash
+    cz bump
+    ```
+3.  Push the new tag to GitLab:
+    ```bash
+    git push && git push --tags
+    ```
+4.  GitLab CI will automatically build the package and publish it to PyPI using OIDC.

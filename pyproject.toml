@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=80", "setuptools-scm[simple]>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "condensr"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Summarize books chapter by chapter using AI"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -19,6 +19,7 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-mock",
+    "commitizen",
 ]
 
 [project.scripts]
@@ -26,3 +27,12 @@ condensr = "condensr.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["condensr*"]
+
+[tool.setuptools_scm]
+version_file = "condensr/_version.py"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "$version"
+version_scheme = "semver"
+update_changelog_on_bump = true
